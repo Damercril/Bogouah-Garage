@@ -32,7 +32,7 @@ class AboutScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 16),
                       const Text(
-                        'Bougaho',
+                        'Bogouah',
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
@@ -74,7 +74,7 @@ class AboutScreen extends StatelessWidget {
                     ],
                   ),
                   child: const Text(
-                    'Bougaho est votre application de référence pour tous vos besoins automobiles en Côte d\'Ivoire. '
+                    'Bogouah est votre application de référence pour tous vos besoins automobiles en Côte d\'Ivoire. '
                     'Trouvez des garages, des services de dépannage, des lavages auto et bien plus encore, '
                     'le tout à portée de main.',
                     style: TextStyle(
@@ -113,7 +113,7 @@ class AboutScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        '© 2024 Bougaho. Tous droits réservés.',
+                        '© 2024 Bogouah. Tous droits réservés.',
                         style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textSecondary.withOpacity(0.7),

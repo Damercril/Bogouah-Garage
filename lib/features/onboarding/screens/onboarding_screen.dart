@@ -17,7 +17,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   
   final List<OnboardingPage> _pages = [
     OnboardingPage(
-      title: 'Bienvenue sur Bougaho',
+      title: 'Bienvenue sur Bogouah',
       description: 'Votre assistant automobile tout-en-un pour tous vos besoins',
       icon: Icons.directions_car_rounded,
       color: AppColors.primary,

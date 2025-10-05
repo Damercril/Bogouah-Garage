@@ -22,7 +22,7 @@ class InitialChoiceScreen extends StatelessWidget {
               children: [
                 const SizedBox(height: 40),
                 const Text(
-                  'Bienvenue sur Bougaho',
+                  'Bienvenue sur Bogouah',
                   style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.bold,

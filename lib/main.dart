@@ -36,11 +36,11 @@ void main() async {
     DeviceOrientation.portraitDown,
   ]);
   
-  runApp(const BougahoApp());
+  runApp(const BougouahApp());
 }
 
-class BougahoApp extends StatelessWidget {
-  const BougahoApp({super.key});
+class BougouahApp extends StatelessWidget {
+  const BougouahApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +55,7 @@ class BougahoApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AccountProvider()),
       ],
       child: MaterialApp.router(
-        title: 'Bougaho',
+        title: 'Bogouah',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
         routerConfig: AppRouter.router,

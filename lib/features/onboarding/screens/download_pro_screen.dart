@@ -43,7 +43,7 @@ class DownloadProScreen extends StatelessWidget {
                 
                 // Titre
                 const Text(
-                  'Bougaho Pro',
+                  'Bogouah Pro',
                   style: TextStyle(
                     fontSize: 36,
                     fontWeight: FontWeight.bold,
@@ -108,7 +108,7 @@ class DownloadProScreen extends StatelessWidget {
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Téléchargement de Bougaho Pro - Bientôt disponible !'),
+                          content: Text('Téléchargement de Bogouah Pro - Bientôt disponible !'),
                           backgroundColor: AppColors.success,
                           duration: Duration(seconds: 3),
                         ),
@@ -116,7 +116,7 @@ class DownloadProScreen extends StatelessWidget {
                     },
                     icon: const Icon(Icons.download_rounded, size: 28),
                     label: const Text(
-                      'Télécharger Bougaho Pro',
+                      'Télécharger Bogouah Pro',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,

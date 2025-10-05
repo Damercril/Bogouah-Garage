@@ -61,7 +61,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Rejoignez Bougaho dès maintenant',
+                    'Rejoignez Bogouah dès maintenant',
                     style: TextStyle(
                       fontSize: 16,
                       color: AppColors.textSecondary,

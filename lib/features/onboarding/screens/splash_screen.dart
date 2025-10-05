@@ -103,7 +103,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                       ),
                       const SizedBox(height: 24),
                       const Text(
-                        'Bougaho',
+                        'Bogouah',
                         style: TextStyle(
                           fontSize: 48,
                           fontWeight: FontWeight.bold,
