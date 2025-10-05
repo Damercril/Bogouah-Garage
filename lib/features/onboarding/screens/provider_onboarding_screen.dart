@@ -1,0 +1,471 @@
+import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/services/storage_service.dart';
+import 'download_pro_screen.dart';
+
+class ProviderOnboardingScreen extends StatefulWidget {
+  final String providerType; // 'mechanic', 'washService', 'breakdownService'
+
+  const ProviderOnboardingScreen({
+    super.key,
+    required this.providerType,
+  });
+
+  @override
+  State<ProviderOnboardingScreen> createState() => _ProviderOnboardingScreenState();
+}
+
+class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _businessNameController = TextEditingController();
+  final _cityController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _otherServiceController = TextEditingController();
+  
+  final Set<String> _selectedServices = {};
+  bool _hasOtherService = false;
+
+  @override
+  void dispose() {
+    _businessNameController.dispose();
+    _cityController.dispose();
+    _phoneController.dispose();
+    _otherServiceController.dispose();
+    super.dispose();
+  }
+
+  String _getProviderTitle() {
+    switch (widget.providerType) {
+      case 'garage':
+        return 'Garage';
+      case 'mechanic':
+        return 'Mécanicien';
+      case 'washService':
+        return 'Laverie automobile';
+      case 'breakdownService':
+        return 'Service de dépannage';
+      default:
+        return 'Prestataire';
+    }
+  }
+
+  Color _getProviderColor() {
+    switch (widget.providerType) {
+      case 'garage':
+        return AppColors.mechanicColor;
+      case 'mechanic':
+        return AppColors.secondary;
+      case 'washService':
+        return AppColors.washColor;
+      case 'breakdownService':
+        return AppColors.breakdownColor;
+      default:
+        return AppColors.primary;
+    }
+  }
+
+  IconData _getProviderIcon() {
+    switch (widget.providerType) {
+      case 'garage':
+        return Icons.garage_rounded;
+      case 'mechanic':
+        return Icons.build_rounded;
+      case 'washService':
+        return Icons.local_car_wash_rounded;
+      case 'breakdownService':
+        return Icons.emergency_rounded;
+      default:
+        return Icons.business;
+    }
+  }
+
+  List<String> _getAvailableServices() {
+    switch (widget.providerType) {
+      case 'garage':
+      case 'mechanic':
+        return [
+          'Vidange moteur',
+          'Révision complète',
+          'Freinage',
+          'Climatisation',
+          'Diagnostic électronique',
+          'Changement de pneus',
+          'Réparation moteur',
+          'Carrosserie',
+        ];
+      case 'washService':
+        return [
+          'Lavage extérieur',
+          'Lavage intérieur',
+          'Lavage complet',
+          'Polissage',
+          'Nettoyage moteur',
+          'Cirage',
+        ];
+      case 'breakdownService':
+        return [
+          'Batterie à plat',
+          'Panne d\'essence',
+          'Crevaison',
+          'Problème moteur',
+          'Surchauffe',
+          'Remorquage',
+          'Démarrage',
+        ];
+      default:
+        return [];
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final color = _getProviderColor();
+    
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: Column(
+        children: [
+          _buildHeader(color),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Enregistrez votre entreprise',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Ces informations seront visibles par les clients',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppColors.textSecondary,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    
+                    // Nom de l'entreprise
+                    _buildTextField(
+                      controller: _businessNameController,
+                      label: 'Nom de l\'entreprise',
+                      hint: 'Ex: Garage Kouassi & Fils',
+                      icon: Icons.business,
+                      color: color,
+                    ),
+                    const SizedBox(height: 16),
+                    
+                    // Vous êtes situé où ?
+                    _buildTextField(
+                      controller: _cityController,
+                      label: 'Vous êtes situé où ?',
+                      hint: 'Ex: Abidjan, Cocody',
+                      icon: Icons.location_city,
+                      color: color,
+                    ),
+                    const SizedBox(height: 12),
+                    
+                    // Bouton de localisation Google Maps
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Localisation GPS - En développement'),
+                            duration: Duration(seconds: 2),
+                          ),
+                        );
+                      },
+                      icon: Icon(Icons.my_location, color: color),
+                      label: Text(
+                        'Utiliser ma position actuelle',
+                        style: TextStyle(color: color),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(color: color),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    
+                    // Téléphone
+                    _buildTextField(
+                      controller: _phoneController,
+                      label: 'Numéro de téléphone',
+                      hint: '+225 XX XX XX XX XX',
+                      icon: Icons.phone,
+                      keyboardType: TextInputType.phone,
+                      color: color,
+                    ),
+                    const SizedBox(height: 24),
+                    
+                    // Services proposés
+                    const Text(
+                      'Services proposés',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Sélectionnez les services que vous proposez',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppColors.textSecondary,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    
+                    // Liste des services
+                    _buildServicesList(color),
+                    
+                    const SizedBox(height: 32),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          if (_formKey.currentState!.validate()) {
+                            await StorageService.setOnboardingCompleted(true);
+                            await StorageService.setUserType('provider_${widget.providerType}');
+                            
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Entreprise enregistrée avec succès !'),
+                                backgroundColor: AppColors.success,
+                              ),
+                            );
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const DownloadProScreen(),
+                              ),
+                            );
+                          }
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: color,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        child: const Text(
+                          'Enregistrer',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeader(Color color) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: const BorderRadius.only(
+          bottomLeft: Radius.circular(30),
+          bottomRight: Radius.circular(30),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: color.withOpacity(0.3),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.2),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  _getProviderIcon(),
+                  size: 60,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                _getProviderTitle(),
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Créez votre profil professionnel',
+                style: TextStyle(
+                  fontSize: 15,
+                  color: Colors.white.withOpacity(0.9),
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTextField({
+    required TextEditingController controller,
+    required String label,
+    required String hint,
+    required IconData icon,
+    required Color color,
+    TextInputType? keyboardType,
+  }) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: keyboardType,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: hint,
+        prefixIcon: Icon(icon, color: color),
+        filled: true,
+        fillColor: Colors.white,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: AppColors.divider),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: AppColors.divider),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: color, width: 2),
+        ),
+      ),
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return 'Ce champ est requis';
+        }
+        return null;
+      },
+    );
+  }
+
+  Widget _buildServicesList(Color color) {
+    final services = _getAvailableServices();
+    
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.divider),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Services prédéfinis
+          ...services.map((service) => CheckboxListTile(
+            title: Text(
+              service,
+              style: const TextStyle(fontSize: 15),
+            ),
+            value: _selectedServices.contains(service),
+            activeColor: color,
+            controlAffinity: ListTileControlAffinity.leading,
+            contentPadding: EdgeInsets.zero,
+            onChanged: (bool? value) {
+              setState(() {
+                if (value == true) {
+                  _selectedServices.add(service);
+                } else {
+                  _selectedServices.remove(service);
+                }
+              });
+            },
+          )),
+          
+          const Divider(height: 24),
+          
+          // Option "Autre"
+          CheckboxListTile(
+            title: const Text(
+              'Autre',
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            value: _hasOtherService,
+            activeColor: color,
+            controlAffinity: ListTileControlAffinity.leading,
+            contentPadding: EdgeInsets.zero,
+            onChanged: (bool? value) {
+              setState(() {
+                _hasOtherService = value ?? false;
+              });
+            },
+          ),
+          
+          // Champ texte pour "Autre"
+          if (_hasOtherService) ...[
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _otherServiceController,
+              decoration: InputDecoration(
+                labelText: 'Précisez le service',
+                hintText: 'Ex: Peinture, Sellerie...',
+                filled: true,
+                fillColor: AppColors.background,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide(color: AppColors.divider),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide(color: AppColors.divider),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide(color: color, width: 2),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
