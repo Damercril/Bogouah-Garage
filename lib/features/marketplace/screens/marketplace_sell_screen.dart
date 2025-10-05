@@ -2,7 +2,12 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 
 class MarketplaceSellScreen extends StatefulWidget {
-  const MarketplaceSellScreen({super.key});
+  final String category; // 'vehicles' or 'parts'
+  
+  const MarketplaceSellScreen({
+    super.key,
+    this.category = 'vehicles',
+  });
 
   @override
   State<MarketplaceSellScreen> createState() => _MarketplaceSellScreenState();

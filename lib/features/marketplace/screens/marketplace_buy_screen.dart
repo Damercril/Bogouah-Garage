@@ -3,7 +3,12 @@ import '../../../core/theme/app_colors.dart';
 import 'vehicle_detail_screen.dart';
 
 class MarketplaceBuyScreen extends StatefulWidget {
-  const MarketplaceBuyScreen({super.key});
+  final String category; // 'vehicles' or 'parts'
+  
+  const MarketplaceBuyScreen({
+    super.key,
+    this.category = 'vehicles',
+  });
 
   @override
   State<MarketplaceBuyScreen> createState() => _MarketplaceBuyScreenState();

@@ -24,6 +24,12 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
   
   final Set<String> _selectedServices = {};
   bool _hasOtherService = false;
+  bool _isOfficiallyRegistered = false;
+  bool _hasCommerceRegistry = false;
+  bool _hasProfessionalLocation = false;
+  String? _idCardFileName;
+  final _rccmNumberController = TextEditingController();
+  String? _rccmPhotoFileName;
 
   @override
   void dispose() {
@@ -31,6 +37,7 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
     _cityController.dispose();
     _phoneController.dispose();
     _otherServiceController.dispose();
+    _rccmNumberController.dispose();
     super.dispose();
   }
 
@@ -208,6 +215,388 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
                       color: color,
                     ),
                     const SizedBox(height: 24),
+                    
+                    // Statut légal
+                    const Text(
+                      'Statut légal',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    
+                    // Entreprise déclarée officiellement
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.divider),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.verified_rounded, color: color, size: 24),
+                          const SizedBox(width: 12),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Entreprise déclarée officiellement',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                                SizedBox(height: 4),
+                                Text(
+                                  'Votre entreprise est-elle enregistrée ?',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Switch(
+                            value: _isOfficiallyRegistered,
+                            activeColor: color,
+                            onChanged: (value) {
+                              setState(() {
+                                _isOfficiallyRegistered = value;
+                                if (!value) {
+                                  _hasCommerceRegistry = false;
+                                }
+                              });
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    
+                    // Registre de commerce
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.divider),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.description_rounded, color: color, size: 24),
+                          const SizedBox(width: 12),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Registre de commerce',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                                SizedBox(height: 4),
+                                Text(
+                                  'Avez-vous un registre de commerce ?',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Switch(
+                            value: _hasCommerceRegistry,
+                            activeColor: color,
+                            onChanged: _isOfficiallyRegistered
+                                ? (value) {
+                                    setState(() {
+                                      _hasCommerceRegistry = value;
+                                    });
+                                  }
+                                : null,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    
+                    // Garage/Local professionnel
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.divider),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.store_rounded, color: color, size: 24),
+                          const SizedBox(width: 12),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Garage/Local professionnel',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                                SizedBox(height: 4),
+                                Text(
+                                  'Avez-vous un local dédié ?',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Switch(
+                            value: _hasProfessionalLocation,
+                            activeColor: color,
+                            onChanged: (value) {
+                              setState(() {
+                                _hasProfessionalLocation = value;
+                              });
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    
+                    // RCCM (si garage professionnel)
+                    if (_hasProfessionalLocation) ...[
+                      const Text(
+                        'RCCM (Registre du Commerce)',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Informations de votre registre de commerce',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: AppColors.textSecondary,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      
+                      // Numéro RCCM
+                      TextFormField(
+                        controller: _rccmNumberController,
+                        decoration: InputDecoration(
+                          labelText: 'Numéro RCCM',
+                          hintText: 'Ex: CI-ABJ-2024-B-12345',
+                          prefixIcon: Icon(Icons.numbers_rounded, color: color),
+                          filled: true,
+                          fillColor: Colors.white,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(color: AppColors.divider),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(color: AppColors.divider),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(color: color, width: 2),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      
+                      // Photo du RCCM
+                      InkWell(
+                        onTap: () {
+                          // TODO: Implémenter l'upload de fichier
+                          setState(() {
+                            _rccmPhotoFileName = 'RCCM_photo.jpg';
+                          });
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Upload de RCCM - En développement'),
+                              duration: Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: _rccmPhotoFileName != null ? color : AppColors.divider,
+                              width: _rccmPhotoFileName != null ? 2 : 1,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: (_rccmPhotoFileName != null ? color : AppColors.textSecondary).withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Icon(
+                                  _rccmPhotoFileName != null ? Icons.check_circle_rounded : Icons.camera_alt_rounded,
+                                  color: _rccmPhotoFileName != null ? color : AppColors.textSecondary,
+                                  size: 28,
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      _rccmPhotoFileName ?? 'Photo du RCCM',
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w600,
+                                        color: _rccmPhotoFileName != null ? color : AppColors.textPrimary,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      _rccmPhotoFileName != null 
+                                          ? 'Document téléchargé avec succès'
+                                          : 'Télécharger une photo claire',
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(
+                                _rccmPhotoFileName != null ? Icons.edit_rounded : Icons.arrow_forward_ios_rounded,
+                                color: AppColors.textSecondary,
+                                size: 20,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                    ],
+                    
+                    // Pièce d'identité (si pas de registre de commerce)
+                    if (!_hasCommerceRegistry) ...[
+                      const Text(
+                        'Pièce d\'identité',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Pour votre sécurité et celle de vos clients',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: AppColors.textSecondary,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      
+                      // Bouton d'upload de pièce d'identité
+                      InkWell(
+                        onTap: () {
+                          // TODO: Implémenter l'upload de fichier
+                          setState(() {
+                            _idCardFileName = 'CNI_exemple.pdf';
+                          });
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Upload de pièce d\'identité - En développement'),
+                              duration: Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: _idCardFileName != null ? color : AppColors.divider,
+                              width: _idCardFileName != null ? 2 : 1,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: (_idCardFileName != null ? color : AppColors.textSecondary).withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Icon(
+                                  _idCardFileName != null ? Icons.check_circle_rounded : Icons.upload_file_rounded,
+                                  color: _idCardFileName != null ? color : AppColors.textSecondary,
+                                  size: 28,
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      _idCardFileName ?? 'Télécharger votre pièce d\'identité',
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w600,
+                                        color: _idCardFileName != null ? color : AppColors.textPrimary,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      _idCardFileName != null 
+                                          ? 'Document téléchargé avec succès'
+                                          : 'CNI, Passeport, Permis de conduire',
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(
+                                _idCardFileName != null ? Icons.edit_rounded : Icons.arrow_forward_ios_rounded,
+                                color: AppColors.textSecondary,
+                                size: 20,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                    ],
                     
                     // Services proposés
                     const Text(

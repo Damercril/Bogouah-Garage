@@ -100,7 +100,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         const SizedBox(height: 16),
                         TextButton(
                           onPressed: () {
-                            context.go('/user-type-selection');
+                            context.go('/initial-choice');
                           },
                           child: const Text(
                             'Passer',

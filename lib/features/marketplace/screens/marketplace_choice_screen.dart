@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
-import 'marketplace_buy_screen.dart';
-import 'marketplace_sell_screen.dart';
+import 'marketplace_category_screen.dart';
 
 class MarketplaceChoiceScreen extends StatelessWidget {
   const MarketplaceChoiceScreen({super.key});
@@ -100,7 +99,9 @@ class MarketplaceChoiceScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const MarketplaceBuyScreen(),
+                                builder: (context) => const MarketplaceCategoryScreen(
+                                  action: 'buy',
+                                ),
                               ),
                             );
                           },
@@ -120,7 +121,9 @@ class MarketplaceChoiceScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const MarketplaceSellScreen(),
+                                builder: (context) => const MarketplaceCategoryScreen(
+                                  action: 'sell',
+                                ),
                               ),
                             );
                           },

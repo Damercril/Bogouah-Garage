@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import 'client_onboarding_screen.dart';
 import 'provider_type_selection_screen.dart';
@@ -38,50 +39,54 @@ class InitialChoiceScreen extends StatelessWidget {
                     fontStyle: FontStyle.italic,
                   ),
                 ),
-                const SizedBox(height: 60),
+                const SizedBox(height: 20),
                 Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      // Client Card
-                      _ChoiceCard(
-                        title: 'Client',
-                        subtitle: 'J\'ai besoin de services pour mon véhicule',
-                        icon: Icons.person_rounded,
-                        color: AppColors.primary,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const ClientOnboardingScreen(),
-                            ),
-                          );
-                        },
+                  child: Center(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                        // Client Card
+                        _ChoiceCard(
+                          title: 'Client',
+                          subtitle: 'J\'ai besoin de services pour mon véhicule',
+                          icon: Icons.person_rounded,
+                          color: AppColors.primary,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ClientOnboardingScreen(),
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 20),
+                        // Prestataire Card
+                        _ChoiceCard(
+                          title: 'Prestataire',
+                          subtitle: 'Je propose des services (Garage, Mécanicien, Laverie...)',
+                          icon: Icons.business_rounded,
+                          color: AppColors.mechanicColor,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ProviderTypeSelectionScreen(),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
                       ),
-                      const SizedBox(height: 24),
-                      // Prestataire Card
-                      _ChoiceCard(
-                        title: 'Prestataire',
-                        subtitle: 'Je propose des services (Garage, Mécanicien, Laverie...)',
-                        icon: Icons.business_rounded,
-                        color: AppColors.mechanicColor,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const ProviderTypeSelectionScreen(),
-                            ),
-                          );
-                        },
-                      ),
-                    ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 20),
                 Center(
                   child: TextButton(
                     onPressed: () {
-                      Navigator.pop(context);
+                      context.go('/login');
                     },
                     child: const Text(
                       'J\'ai déjà un compte',
@@ -123,58 +128,61 @@ class _ChoiceCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [color, color.withBlue(255)],
           ),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: color.withOpacity(0.4),
-              blurRadius: 20,
-              offset: const Offset(0, 10),
+              color: color.withOpacity(0.3),
+              blurRadius: 15,
+              offset: const Offset(0, 8),
             ),
           ],
         ),
         child: Row(
           children: [
             Container(
-              width: 70,
-              height: 70,
+              width: 60,
+              height: 60,
               decoration: BoxDecoration(
                 color: Colors.white.withOpacity(0.3),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 icon,
-                size: 40,
+                size: 32,
                 color: Colors.white,
               ),
             ),
-            const SizedBox(width: 20),
+            const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     title,
                     style: const TextStyle(
-                      fontSize: 24,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 4),
                   Text(
                     subtitle,
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 13,
                       color: Colors.white.withOpacity(0.9),
-                      height: 1.4,
+                      height: 1.3,
                     ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
@@ -182,7 +190,7 @@ class _ChoiceCard extends StatelessWidget {
             Icon(
               Icons.arrow_forward_ios_rounded,
               color: Colors.white.withOpacity(0.8),
-              size: 24,
+              size: 20,
             ),
           ],
         ),

@@ -24,24 +24,24 @@ class _EmergencyBreakdownScreenState extends State<EmergencyBreakdownScreen> wit
   
   final List<Map<String, dynamic>> _nearbyMechanics = [
     {
-      'name': 'Garage Auto Plus',
-      'distance': '1.2 km',
+      'name': 'Dépannage Express CI',
+      'distance': '0.8 km',
       'rating': 4.8,
       'time': '5 min',
       'available': true,
     },
     {
-      'name': 'Dépannage Express',
-      'distance': '2.5 km',
-      'rating': 4.6,
-      'time': '10 min',
+      'name': 'SOS Dépannage Abidjan',
+      'distance': '1.5 km',
+      'rating': 4.9,
+      'time': '8 min',
       'available': true,
     },
     {
-      'name': 'SOS Auto 24/7',
-      'distance': '3.8 km',
-      'rating': 4.9,
-      'time': '15 min',
+      'name': 'Garage Kouassi Dépannage',
+      'distance': '2.3 km',
+      'rating': 4.6,
+      'time': '12 min',
       'available': false,
     },
   ];

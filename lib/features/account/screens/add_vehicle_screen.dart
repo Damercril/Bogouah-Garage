@@ -239,6 +239,30 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                         ),
                       ),
                     ),
+                    
+                    // Bouton "Passer" si on vient de l'onboarding
+                    if (widget.isFromOnboarding) ...[
+                      const SizedBox(height: 16),
+                      Center(
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const MainScreen(),
+                              ),
+                            );
+                          },
+                          child: const Text(
+                            'Passer cette étape',
+                            style: TextStyle(
+                              color: AppColors.mechanicColor,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
