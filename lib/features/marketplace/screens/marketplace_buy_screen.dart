@@ -15,6 +15,33 @@ class MarketplaceBuyScreen extends StatefulWidget {
 }
 
 class _MarketplaceBuyScreenState extends State<MarketplaceBuyScreen> {
+  
+  String _getCategoryTitle() {
+    switch (widget.category) {
+      case 'vehicles':
+        return 'Véhicules à vendre';
+      case 'accessories':
+        return 'Accessoires disponibles';
+      case 'parts':
+        return 'Pièces détachées';
+      default:
+        return 'Marketplace';
+    }
+  }
+  
+  List<Map<String, dynamic>> _getItems() {
+    switch (widget.category) {
+      case 'vehicles':
+        return _vehicles;
+      case 'accessories':
+        return _accessories;
+      case 'parts':
+        return _parts;
+      default:
+        return [];
+    }
+  }
+  
   final List<Map<String, dynamic>> _vehicles = [
     {
       'id': '1',
@@ -77,6 +104,112 @@ class _MarketplaceBuyScreenState extends State<MarketplaceBuyScreen> {
       'description': 'Bon état général, entretien régulier',
     },
   ];
+  
+  final List<Map<String, dynamic>> _accessories = [
+    {
+      'id': 'acc1',
+      'name': 'Dashcam HD 1080p',
+      'category': 'Électronique',
+      'price': 45000,
+      'condition': 'Neuf',
+      'location': 'Abidjan, Plateau',
+      'seller': 'Tech Auto CI',
+      'images': ['placeholder'],
+      'isFavorite': false,
+      'description': 'Caméra embarquée HD avec vision nocturne',
+    },
+    {
+      'id': 'acc2',
+      'name': 'Tapis de sol universel',
+      'category': 'Intérieur',
+      'price': 15000,
+      'condition': 'Neuf',
+      'location': 'Abidjan, Adjamé',
+      'seller': 'Auto Confort',
+      'images': ['placeholder'],
+      'isFavorite': false,
+      'description': 'Set de 4 tapis en caoutchouc',
+    },
+    {
+      'id': 'acc3',
+      'name': 'Support téléphone magnétique',
+      'category': 'Électronique',
+      'price': 8000,
+      'condition': 'Neuf',
+      'location': 'Abidjan, Cocody',
+      'seller': 'Mobile Auto',
+      'images': ['placeholder'],
+      'isFavorite': true,
+      'description': 'Support aimanté pour tableau de bord',
+    },
+    {
+      'id': 'acc4',
+      'name': 'Housse de siège cuir',
+      'category': 'Intérieur',
+      'price': 35000,
+      'condition': 'Neuf',
+      'location': 'Abidjan, Yopougon',
+      'seller': 'Sellerie Auto Plus',
+      'images': ['placeholder'],
+      'isFavorite': false,
+      'description': 'Housse complète en simili-cuir noir',
+    },
+  ];
+  
+  final List<Map<String, dynamic>> _parts = [
+    {
+      'id': 'part1',
+      'name': 'Batterie 12V 70Ah',
+      'category': 'Électrique',
+      'price': 65000,
+      'condition': 'Neuf',
+      'compatibility': 'Peugeot, Renault, Citroën',
+      'location': 'Abidjan, Adjamé',
+      'seller': 'Pièces Auto CI',
+      'images': ['placeholder'],
+      'isFavorite': false,
+      'description': 'Batterie garantie 2 ans',
+    },
+    {
+      'id': 'part2',
+      'name': 'Plaquettes de frein avant',
+      'category': 'Freinage',
+      'price': 25000,
+      'condition': 'Neuf',
+      'compatibility': 'Renault Clio, Megane',
+      'location': 'Abidjan, Marcory',
+      'seller': 'Garage Kouassi',
+      'images': ['placeholder'],
+      'isFavorite': false,
+      'description': 'Plaquettes céramique haute performance',
+    },
+    {
+      'id': 'part3',
+      'name': 'Filtre à huile',
+      'category': 'Moteur',
+      'price': 5000,
+      'condition': 'Neuf',
+      'compatibility': 'Universel diesel',
+      'location': 'Abidjan, Koumassi',
+      'seller': 'Pièces Express',
+      'images': ['placeholder'],
+      'isFavorite': true,
+      'description': 'Filtre haute qualité',
+    },
+    {
+      'id': 'part4',
+      'name': 'Phares LED avant',
+      'category': 'Éclairage',
+      'price': 85000,
+      'condition': 'Occasion',
+      'compatibility': 'Volkswagen Golf 7',
+      'location': 'Abidjan, Cocody',
+      'seller': 'Auto Lumière',
+      'images': ['placeholder'],
+      'isFavorite': false,
+      'description': 'Phares d\'origine en excellent état',
+    },
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +220,7 @@ class _MarketplaceBuyScreenState extends State<MarketplaceBuyScreen> {
           _buildHeader(),
           _buildFilterBar(),
           Expanded(
-            child: _buildVehiclesList(),
+            child: _buildItemsList(),
           ),
         ],
       ),
@@ -134,22 +267,26 @@ class _MarketplaceBuyScreenState extends State<MarketplaceBuyScreen> {
                     ),
                   ),
                   const SizedBox(width: 16),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Acheter un véhicule',
-                          style: TextStyle(
+                          _getCategoryTitle(),
+                          style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
                           ),
                         ),
-                        SizedBox(height: 4),
+                        const SizedBox(height: 4),
                         Text(
-                          'Trouvez votre prochaine voiture',
-                          style: TextStyle(
+                          widget.category == 'vehicles' 
+                              ? 'Trouvez votre prochaine voiture'
+                              : widget.category == 'accessories'
+                                  ? 'Équipez votre véhicule'
+                                  : 'Trouvez vos pièces',
+                          style: const TextStyle(
                             fontSize: 14,
                             color: Colors.white,
                           ),
@@ -239,12 +376,20 @@ class _MarketplaceBuyScreenState extends State<MarketplaceBuyScreen> {
     );
   }
 
-  Widget _buildVehiclesList() {
+  Widget _buildItemsList() {
+    final items = _getItems();
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 100),
-      itemCount: _vehicles.length,
+      itemCount: items.length,
       itemBuilder: (context, index) {
-        return _buildVehicleCard(_vehicles[index]);
+        final item = items[index];
+        if (widget.category == 'vehicles') {
+          return _buildVehicleCard(item);
+        } else if (widget.category == 'accessories') {
+          return _buildAccessoryCard(item);
+        } else {
+          return _buildPartCard(item);
+        }
       },
     );
   }
@@ -457,6 +602,220 @@ class _MarketplaceBuyScreenState extends State<MarketplaceBuyScreen> {
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAccessoryCard(Map<String, dynamic> accessory) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          onTap: () {
+            // Navigation vers détail accessoire
+          },
+          borderRadius: BorderRadius.circular(20),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: AppColors.secondary.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    Icons.shopping_bag_rounded,
+                    size: 40,
+                    color: AppColors.secondary,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        accessory['name'],
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        accessory['category'],
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: AppColors.success.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              accessory['condition'],
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.success,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '${accessory['price']} FCFA',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.marketplaceColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPartCard(Map<String, dynamic> part) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          onTap: () {
+            // Navigation vers détail pièce
+          },
+          borderRadius: BorderRadius.circular(20),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: AppColors.accent.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    Icons.settings_rounded,
+                    size: 40,
+                    color: AppColors.accent,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        part['name'],
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        part['category'],
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Compatible: ${part['compatibility']}',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.textSecondary.withOpacity(0.8),
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: part['condition'] == 'Neuf' 
+                                  ? AppColors.success.withOpacity(0.1)
+                                  : AppColors.warning.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              part['condition'],
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: part['condition'] == 'Neuf' 
+                                    ? AppColors.success
+                                    : AppColors.warning,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '${part['price']} FCFA',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.marketplaceColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

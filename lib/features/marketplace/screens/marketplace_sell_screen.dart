@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
+import 'payment_wave_screen.dart';
 
 class MarketplaceSellScreen extends StatefulWidget {
   final String category; // 'vehicles' or 'parts'
@@ -259,13 +260,15 @@ class _MarketplaceSellScreenState extends State<MarketplaceSellScreen> {
                       child: ElevatedButton(
                         onPressed: () {
                           if (_formKey.currentState!.validate()) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Annonce publiée avec succès !'),
-                                backgroundColor: AppColors.success,
+                            // Rediriger vers le paiement Wave
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => PaymentWaveScreen(
+                                  category: widget.category,
+                                ),
                               ),
                             );
-                            Navigator.pop(context);
                           }
                         },
                         style: ElevatedButton.styleFrom(

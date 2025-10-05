@@ -25,11 +25,11 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
   final Set<String> _selectedServices = {};
   bool _hasOtherService = false;
   bool _isOfficiallyRegistered = false;
-  bool _hasCommerceRegistry = false;
   bool _hasProfessionalLocation = false;
   String? _idCardFileName;
   final _rccmNumberController = TextEditingController();
   String? _rccmPhotoFileName;
+  final List<String> _locationPhotos = [];
 
   @override
   void dispose() {
@@ -268,62 +268,8 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
                             onChanged: (value) {
                               setState(() {
                                 _isOfficiallyRegistered = value;
-                                if (!value) {
-                                  _hasCommerceRegistry = false;
-                                }
                               });
                             },
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    
-                    // Registre de commerce
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.divider),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.description_rounded, color: color, size: 24),
-                          const SizedBox(width: 12),
-                          const Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Registre de commerce',
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.textPrimary,
-                                  ),
-                                ),
-                                SizedBox(height: 4),
-                                Text(
-                                  'Avez-vous un registre de commerce ?',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: AppColors.textSecondary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Switch(
-                            value: _hasCommerceRegistry,
-                            activeColor: color,
-                            onChanged: _isOfficiallyRegistered
-                                ? (value) {
-                                    setState(() {
-                                      _hasCommerceRegistry = value;
-                                    });
-                                  }
-                                : null,
                           ),
                         ],
                       ),
@@ -379,8 +325,8 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
                     ),
                     const SizedBox(height: 24),
                     
-                    // RCCM (si garage professionnel)
-                    if (_hasProfessionalLocation) ...[
+                    // RCCM (si entreprise déclarée)
+                    if (_isOfficiallyRegistered) ...[
                       const Text(
                         'RCCM (Registre du Commerce)',
                         style: TextStyle(
@@ -501,8 +447,109 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
                       const SizedBox(height: 24),
                     ],
                     
-                    // Pièce d'identité (si pas de registre de commerce)
-                    if (!_hasCommerceRegistry) ...[
+                    // Photos du local (si garage professionnel)
+                    if (_hasProfessionalLocation) ...[
+                      const Text(
+                        'Photos du local',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Ajoutez des photos de votre local professionnel',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: AppColors.textSecondary,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      
+                      // Bouton d'upload de photos
+                      InkWell(
+                        onTap: () {
+                          // TODO: Implémenter l'upload de photos
+                          setState(() {
+                            if (_locationPhotos.isEmpty) {
+                              _locationPhotos.addAll(['photo1.jpg', 'photo2.jpg', 'photo3.jpg']);
+                            }
+                          });
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Upload de photos - En développement'),
+                              duration: Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: _locationPhotos.isNotEmpty ? color : AppColors.divider,
+                              width: _locationPhotos.isNotEmpty ? 2 : 1,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: (_locationPhotos.isNotEmpty ? color : AppColors.textSecondary).withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Icon(
+                                  _locationPhotos.isNotEmpty ? Icons.check_circle_rounded : Icons.add_photo_alternate_rounded,
+                                  color: _locationPhotos.isNotEmpty ? color : AppColors.textSecondary,
+                                  size: 28,
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      _locationPhotos.isEmpty 
+                                          ? 'Ajouter des photos du local'
+                                          : '${_locationPhotos.length} photo(s) ajoutée(s)',
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w600,
+                                        color: _locationPhotos.isNotEmpty ? color : AppColors.textPrimary,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      _locationPhotos.isEmpty 
+                                          ? 'Façade, intérieur, équipements'
+                                          : 'Cliquez pour modifier',
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(
+                                _locationPhotos.isNotEmpty ? Icons.edit_rounded : Icons.arrow_forward_ios_rounded,
+                                color: AppColors.textSecondary,
+                                size: 20,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                    ],
+                    
+                    // Pièce d'identité (TOUJOURS demandée)
+                    ...[
                       const Text(
                         'Pièce d\'identité',
                         style: TextStyle(
